@@ -86,6 +86,7 @@ const isMenuOpen = ref(true)
 
 .menu__list {
   padding: 18px 0 10px 0;
+  list-style: none;
 }
 
 .menu__item {
@@ -98,5 +99,6 @@ const isMenuOpen = ref(true)
   font-weight: 400;
   font-size: 16px;
   line-height: 24px;
+  text-decoration: none;
 }
 </style>

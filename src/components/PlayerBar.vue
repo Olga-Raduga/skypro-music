@@ -8,9 +8,13 @@ const props = defineProps({
 </script>
 <template>
   <footer class="bar">
-    <div class="bar__player-progress"></div>
+    <div class="bar__content">
+      <div class="bar__player-progress"></div>
+
     <div class="bar__player-block">
-      <div class="player__controls">
+
+      <div class="bar__player player">
+        <div class="player__controls">
         <button type="button" class="player__btn-prev" aria-label="Предыдущий трек">
           <img src="/img/icon/prev.svg" alt="">
         </button>
@@ -20,16 +24,47 @@ const props = defineProps({
         <button type="button" class="player__btn-next" aria-label="Следующий трек">
           <img src="/img/icon/next.svg" alt="">
         </button>
+        <button type="button" class="player__btn-repeat" aria-label="Повторить трек">
+          <img src="/img/icon/repeat.svg" alt="">
+        </button>
+        <button type="button" class="player__btn-shuffle" aria-label="Перемешать">
+          <img src="/img/icon/shuffle.svg" alt="">
+        </button>
       </div>
-      <div class="track-play">
+      <!-- исправила -->
+    <div class="player__track-play track-play">
+      <div class="track-play__contain">
+        
+         <div class="track-play__image">
+                <img src="/img/icon/note.svg" alt="music">
+          </div>
         <div class="track-play__author">
-          {{ props.track?.title || 'Выберите трек' }}
+          <span class="track-play__author-link">
+            {{ props.track?.title || 'Выберите трек' }}
+          </span>
+          
         </div>
+
         <div class="track-play__album">
-          {{ props.track?.author || '' }}
+          <span class="track-play__album-link">
+            {{ props.track?.author || '' }}
+          </span>          
         </div>
+      </div>
+
+            <div class="track-play__like-dis">
+              <button type="button" class="track-play__like" aria-label="Нравится">
+                <img src="/img/icon/like.svg" alt="like">
+              </button>
+            </div>
+    </div>
+
+
       </div>
     </div>
+
+    </div>
+    
   </footer>
 </template>
 <style scoped>
@@ -40,16 +75,58 @@ const props = defineProps({
   width: 100%;
   background: rgba(28, 28, 28, 0.5);
 }
-.player__controls {
+.bar__content {
+  display: flex;
+  flex-direction: column;
+}
+.bar__player-progress {
+  width: 100%;
+  height: 5px;
+  background: #2e2e2e;
+}
+.bar__player-block {
+  height: 73px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 36px;
+}
+
+.bar__player {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.bar__volume-block {
+  width: auto;
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -webkit-box-orient: horizontal;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: row;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  padding: 0 92px 0 0;
+}
+.player__controls {
+  display: flex;
   flex-direction: row;
+  align-items: center;
+  gap: 23px;
   padding: 0 27px 0 31px;
 }
+.player__controls button {
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
 
 .player__btn-prev,
 .player__btn-play,
@@ -104,6 +181,8 @@ const props = defineProps({
 
 .player__btn-repeat {
   margin-right: 24px;
+  background-color: transparent;
+  border: none;
 }
 
 .player__btn-repeat-svg {
@@ -120,6 +199,8 @@ const props = defineProps({
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
+  background-color: transparent;
+  border: none;
 }
 
 .player__btn-shuffle-svg {
@@ -130,44 +211,31 @@ const props = defineProps({
 }
 
 .player__track-play {
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-orient: horizontal;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: row;
   flex-direction: row;
+  align-items: center;
 }
 .track-play__contain {
   width: auto;
-  display: -ms-grid;
   display: grid;
-  -ms-grid-columns: auto 1fr;
   grid-template-columns: auto 1fr;
   grid-template-areas: "image author" "image album";
-  -webkit-box-align: center;
-  -ms-flex-align: center;
   align-items: center;
+  column-gap: 12px;
 }
 
 .track-play__image {
   width: 51px;
   height: 51px;
   background-color: #313131;
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
   align-items: center;
-  -webkit-box-pack: center;
-  -ms-flex-pack: center;
   justify-content: center;
-  margin-right: 12px;
-  grid-row: 1;
-  -ms-grid-row-span: 2;
-  grid-column: 1;
   grid-area: image;
+}
+.track-play__image img {
+  width: 18px;
+  height: 17px;
 }
 
 .track-play__svg {
@@ -178,8 +246,6 @@ const props = defineProps({
 }
 
 .track-play__author {
-  grid-row: 1;
-  grid-column: 2;
   grid-area: author;
   min-width: 49px;
 }
@@ -194,8 +260,6 @@ const props = defineProps({
 }
 
 .track-play__album {
-  grid-row: 2;
-  grid-column: 2;
   grid-area: album;
   min-width: 49px;
 }
@@ -209,15 +273,8 @@ const props = defineProps({
 }
 
 .track-play__like-dis {
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-orient: horizontal;
-  -webkit-box-direction: normal;
-  -ms-flex-direction: row;
   flex-direction: row;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
   align-items: center;
   margin-left: 26%;
 }
@@ -243,6 +300,14 @@ const props = defineProps({
   height: 13px;
   fill: transparent;
   stroke: #696969;
+}
+.track-play__like {
+  padding: 5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
 }
 .volume__content {
   display: -webkit-box;

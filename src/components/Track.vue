@@ -60,6 +60,8 @@ alt=""
   width: 51px;
   height: 51px;
   margin-right: 17px;
+  background: #313131;
+  padding: 16px;
 }
 
 .track__title-svg {
